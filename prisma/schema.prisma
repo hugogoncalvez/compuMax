@@ -1,0 +1,176 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Modelo de Cliente
+model Cliente {
+  id        String   @id @default(cuid())
+  nombre    String
+  apellido  String
+  email     String?
+  telefono  String?
+  direccion String?
+  dniCuit   String?  @map("dni_cuit")
+  notas     String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  ordenes   OrdenServicio[]
+  facturas  Factura[]
+
+  @@map("clientes")
+}
+
+// Modelo de Orden de Servicio
+model OrdenServicio {
+  id                String   @id @default(cuid())
+  numeroOrden       String   @unique @map("numero_orden")
+  clienteId         String   @map("cliente_id")
+  
+  // Datos del equipo
+  equipoTipo        String?  @map("equipo_tipo")
+  equipoMarca       String?  @map("equipo_marca")
+  equipoModelo      String?  @map("equipo_modelo")
+  equipoSerial      String?  @map("equipo_serial")
+  
+  problemaReportado String?  @map("problema_reportado")
+  diagnostico       String?
+  solucion          String?
+  
+  estado            String   @default("PENDIENTE")
+  prioridad         String   @default("MEDIA")
+  
+  fechaIngreso      DateTime @default(now()) @map("fecha_ingreso")
+  fechaEstimada     DateTime? @map("fecha_estimada")
+  fechaEntrega      DateTime? @map("fecha_entrega")
+  
+  tecnicoAsignado   String?  @map("tecnico_asignado")
+  notas             String?
+  
+  totalCostos       Float    @default(0) @map("total_costos")
+  totalFacturado    Float    @default(0) @map("total_facturado")
+  
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  cliente           Cliente  @relation(fields: [clienteId], references: [id])
+  costos            CostoOrden[]
+  facturas          Factura[]
+  historialEstados  HistorialEstado[]
+
+  @@map("ordenes_servicio")
+}
+
+// Modelo de Costos de Orden
+model CostoOrden {
+  id              String   @id @default(cuid())
+  ordenId         String   @map("orden_id")
+  concepto        String
+  tipo            String   // MATERIAL, MANO_OBRA, REPUESTO, OTROS
+  cantidad        Float    @default(1)
+  precioUnitario  Float    @map("precio_unitario")
+  subtotal        Float
+  notas           String?
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  orden           OrdenServicio @relation(fields: [ordenId], references: [id], onDelete: Cascade)
+
+  @@map("costos_orden")
+}
+
+// Modelo de Factura
+model Factura {
+  id              String   @id @default(cuid())
+  numero          String   @unique
+  ordenId         String?  @map("orden_id")
+  clienteId       String   @map("cliente_id")
+  
+  fecha           DateTime @default(now())
+  fechaVencimiento DateTime? @map("fecha_vencimiento")
+  
+  subtotal        Float    @default(0)
+  iva             Float    @default(0)
+  total           Float    @default(0)
+  
+  estado          String   @default("PENDIENTE") // PENDIENTE, PAGADA, VENCIDA, ANULADA
+  metodoPago      String?  @map("metodo_pago")
+  notas           String?
+  
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  cliente         Cliente  @relation(fields: [clienteId], references: [id])
+  orden           OrdenServicio? @relation(fields: [ordenId], references: [id])
+
+  @@map("facturas")
+}
+
+// Modelo de Inventario
+model Inventario {
+  id            String   @id @default(cuid())
+  codigo        String   @unique
+  nombre        String
+  descripcion   String?
+  categoria     String?
+  cantidad      Float    @default(0)
+  precioCompra  Float    @default(0) @map("precio_compra")
+  precioVenta   Float    @default(0) @map("precio_venta")
+  stockMinimo   Float    @default(0) @map("stock_minimo")
+  ubicacion     String?
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("inventario")
+}
+
+// Modelo de Servicios (catálogo de servicios con precios)
+model Servicio {
+  id            String   @id @default(cuid())
+  codigo        String   @unique
+  nombre        String
+  descripcion   String?
+  categoria     String?  // DIAGNOSTICO, REPARACION, INSTALACION, MANTENIMIENTO, OTROS
+  precio        Float    @default(0)
+  tiempoEstimado Float?  @map("tiempo_estimado") // en minutos
+  activo        Boolean  @default(true)
+  notas         String?
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("servicios")
+}
+
+// Modelo para historial de estados de órdenes
+model HistorialEstado {
+  id            String   @id @default(cuid())
+  ordenId       String   @map("orden_id")
+  estadoAnterior String? @map("estado_anterior")
+  estadoNuevo   String   @map("estado_nuevo")
+  fecha         DateTime @default(now())
+  notas         String?
+
+  orden         OrdenServicio @relation(fields: [ordenId], references: [id], onDelete: Cascade)
+
+  @@map("historial_estados")
+}
+
+// Modelo de Configuración del sistema
+model Configuracion {
+  id            String   @id @default(cuid())
+  clave         String   @unique
+  valor         String
+  descripcion   String?
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("configuracion")
+}

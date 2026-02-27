@@ -74,7 +74,7 @@ export function AppSidebar() {
                   <Monitor className="size-4" />
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
-                  <span className="font-semibold">ServiTech</span>
+                  <span className="font-semibold">CompuMax</span>
                   <span className="text-xs text-muted-foreground">Sistema de Gestión</span>
                 </div>
               </Link>
@@ -89,8 +89,8 @@ export function AppSidebar() {
             <SidebarMenu>
               {menuItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton 
-                    asChild 
+                  <SidebarMenuButton
+                    asChild
                     isActive={pathname === item.url || (item.url !== "/" && pathname.startsWith(item.url))}
                     tooltip={item.title}
                   >

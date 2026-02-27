@@ -1,8 +1,8 @@
-# Deploy de ServiTech en Vercel + Supabase
+# Deploy de CompuMax en Vercel + Supabase
 
 ## Resumen
 
-Esta guía te explica cómo deployar la aplicación ServiTech usando:
+Esta guía te explica cómo deployar la aplicación CompuMax usando:
 - **Vercel**: Hosting gratuito para la aplicación
 - **Supabase**: Base de datos PostgreSQL gratuita (500MB)
 
@@ -15,7 +15,7 @@ Esta guía te explica cómo deployar la aplicación ServiTech usando:
 3. Registrate con GitHub o email
 4. Crea una **nueva organización** (si es tu primera vez)
 5. Crea un **nuevo proyecto**:
-   - Nombre: `servitech`
+   - Nombre: `CompuMax`
    - Contraseña de BD: **Guarda esta contraseña!**
    - Región: **East US (Ohio)** o la más cercana
    - Plan: **Free**
@@ -67,11 +67,11 @@ EOF
 git add .
 
 # 4. Commit
-git commit -m "Proyecto ServiTech listo para Vercel"
+git commit -m "Proyecto CompuMax listo para Vercel"
 
 # 5. Crear repo en GitHub y subir
 # Primero crea el repo en github.com (sin README)
-git remote add origin https://github.com/TU-USUARIO/servitech.git
+git remote add origin https://github.com/TU-USUARIO/CompuMax.git
 git branch -M main
 git push -u origin main
 ```
@@ -80,7 +80,7 @@ git push -u origin main
 
 El código actualizado está en:
 ```
-/home/z/my-project/download/servitech-vercel.zip
+/home/z/my-project/download/CompuMax-vercel.zip
 ```
 
 Luego sube ese ZIP a GitHub como nuevo repositorio.
@@ -92,7 +92,7 @@ Luego sube ese ZIP a GitHub como nuevo repositorio.
 1. Ve a [https://vercel.com](https://vercel.com)
 2. Click en **"Sign Up"** → Registrate con GitHub
 3. Click en **"Add New..."** → **"Project"**
-4. Importa tu repositorio `servitech`
+4. Importa tu repositorio `CompuMax`
 5. Configura las **Variables de Entorno**:
 
 | Nombre | Valor |
@@ -151,7 +151,7 @@ npx prisma db push
 
 ## Verificación
 
-1. Abre la URL que te dio Vercel (ej: `https://servitech.vercel.app`)
+1. Abre la URL que te dio Vercel (ej: `https://CompuMax.vercel.app`)
 2. La app debería funcionar correctamente
 3. Prueba crear un cliente para verificar la conexión a la BD
 

@@ -110,7 +110,7 @@ export function PWAInstallPrompt() {
           <div className="flex items-center justify-between">
             <CardTitle className="text-lg flex items-center gap-2">
               <Smartphone className="h-5 w-5 text-blue-500" />
-              Instalar ServiTech
+              Instalar CompuMax
             </CardTitle>
             <Button
               variant="ghost"
@@ -170,7 +170,7 @@ export function PWAInstallPrompt() {
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg flex items-center gap-2">
             <Download className="h-5 w-5 text-green-500" />
-            Instalar ServiTech
+            Instalar CompuMax
           </CardTitle>
           <Button
             variant="ghost"

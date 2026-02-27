@@ -29,17 +29,17 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "ServiTech - Sistema de Gestión para Servicio Técnico",
-    template: "%s | ServiTech",
+    default: "CompuMax - Sistema de Gestión para Servicio Técnico",
+    template: "%s | CompuMax",
   },
   description: "Sistema completo de gestión para servicio técnico informático. Gestión de clientes, órdenes de servicio, facturación e inventario.",
   keywords: ["Servicio Técnico", "Gestión", "Reparaciones", "Informática", "Órdenes de Servicio", "PWA"],
-  authors: [{ name: "ServiTech" }],
+  authors: [{ name: "CompuMax" }],
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "ServiTech",
+    title: "CompuMax",
   },
   formatDetection: {
     telephone: true,
@@ -49,21 +49,21 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "ServiTech",
-    title: "ServiTech - Sistema de Gestión para Servicio Técnico",
+    siteName: "CompuMax",
+    title: "CompuMax - Sistema de Gestión para Servicio Técnico",
     description: "Sistema completo de gestión para servicio técnico informático",
     images: [
       {
         url: "/icons/icon-512x512.png",
         width: 512,
         height: 512,
-        alt: "ServiTech Logo",
+        alt: "CompuMax Logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ServiTech - Sistema de Gestión",
+    title: "CompuMax - Sistema de Gestión",
     description: "Sistema completo de gestión para servicio técnico informático",
     images: ["/icons/icon-512x512.png"],
   },
@@ -95,10 +95,10 @@ export default function RootLayout({
       <head>
         {/* Meta tags adicionales para PWA */}
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="application-name" content="ServiTech" />
+        <meta name="application-name" content="CompuMax" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="ServiTech" />
+        <meta name="apple-mobile-web-app-title" content="CompuMax" />
         <meta name="msapplication-TileColor" content="#3b82f6" />
         <meta name="msapplication-tap-highlight" content="no" />
         <meta name="msapplication-config" content="/browserconfig.xml" />

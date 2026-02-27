@@ -1,7 +1,7 @@
-// Service Worker para ServiTech PWA
-const CACHE_NAME = 'servitech-v1';
-const STATIC_CACHE = 'servitech-static-v1';
-const DYNAMIC_CACHE = 'servitech-dynamic-v1';
+// Service Worker para CompuMax PWA
+const CACHE_NAME = 'CompuMax-v1';
+const STATIC_CACHE = 'CompuMax-static-v1';
+const DYNAMIC_CACHE = 'CompuMax-dynamic-v1';
 
 // Archivos a cachear durante la instalación
 const STATIC_FILES = [
@@ -14,7 +14,7 @@ const STATIC_FILES = [
 // Instalación del Service Worker
 self.addEventListener('install', (event) => {
   console.log('[SW] Instalando Service Worker...');
-  
+
   event.waitUntil(
     caches.open(STATIC_CACHE)
       .then((cache) => {
@@ -34,7 +34,7 @@ self.addEventListener('install', (event) => {
 // Activación del Service Worker
 self.addEventListener('activate', (event) => {
   console.log('[SW] Activando Service Worker...');
-  
+
   event.waitUntil(
     caches.keys()
       .then((cacheNames) => {
@@ -129,9 +129,9 @@ self.addEventListener('fetch', (event) => {
             if (request.headers.get('accept').includes('text/html')) {
               return caches.match('/');
             }
-            return new Response('Sin conexión', { 
-              status: 503, 
-              statusText: 'Service Unavailable' 
+            return new Response('Sin conexión', {
+              status: 503,
+              statusText: 'Service Unavailable'
             });
           });
       })
@@ -148,7 +148,7 @@ self.addEventListener('message', (event) => {
 // Notificaciones push (para futuras implementaciones)
 self.addEventListener('push', (event) => {
   const data = event.data ? event.data.json() : {};
-  const title = data.title || 'ServiTech';
+  const title = data.title || 'CompuMax';
   const options = {
     body: data.body || 'Nueva notificación',
     icon: '/icons/icon-192x192.png',

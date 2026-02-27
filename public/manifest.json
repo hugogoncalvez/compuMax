@@ -1,6 +1,6 @@
 {
-  "name": "ServiTech - Servicio Técnico",
-  "short_name": "ServiTech",
+  "name": "CompuMax - Servicio Técnico",
+  "short_name": "CompuMax",
   "description": "Sistema de gestión para servicio técnico informático. Gestiona clientes, órdenes de servicio, facturación e inventario.",
   "start_url": "/",
   "display": "standalone",
@@ -9,7 +9,11 @@
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "es",
-  "categories": ["business", "productivity", "utilities"],
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "/icons/icon-72x72.png",
@@ -80,14 +84,24 @@
       "short_name": "Orden",
       "description": "Crear una nueva orden de servicio",
       "url": "/ordenes?nueva=true",
-      "icons": [{ "src": "/icons/icon-96x96.png", "sizes": "96x96" }]
+      "icons": [
+        {
+          "src": "/icons/icon-96x96.png",
+          "sizes": "96x96"
+        }
+      ]
     },
     {
       "name": "Nuevo Cliente",
       "short_name": "Cliente",
       "description": "Registrar un nuevo cliente",
       "url": "/clientes?nuevo=true",
-      "icons": [{ "src": "/icons/icon-96x96.png", "sizes": "96x96" }]
+      "icons": [
+        {
+          "src": "/icons/icon-96x96.png",
+          "sizes": "96x96"
+        }
+      ]
     }
   ],
   "related_applications": [],
